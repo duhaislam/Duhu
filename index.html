@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watch Ads & Earn</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f2f2f2;
+    }.container {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 20px;
+  background: white;
+  margin-top: 30px;
+  border-radius: 10px;
+}
+
+h2 {
+  text-align: center;
+}
+
+button, input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+#adminPanel {
+  display: none;
+  background: #ffe;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+  </style>
+</head><body>
+  <div class="container">
+    <h2>Easy Earning Bot</h2><div id="userPanel">
+  <p><strong>Balance:</strong> <span id="balance">0.00</span> TK</p>
+  <button onclick="watchAd()">Watch Ad (+৳<span id="rateDisplay">0.10</span>)</button>
+  <button onclick="requestWithdraw()">Request Withdraw</button>
+  <p><strong>Minimum Withdraw:</strong> ৳<span id="minWithdraw">50</span></p>
+</div>
+
+<div id="adminLogin">
+  <input type="text" id="adminIdInput" placeholder="Enter Admin ID">
+  <button onclick="checkAdmin()">Login as Admin</button>
+</div>
+
+<div id="adminPanel">
+  <h3>Admin Panel</h3>
+  <label>Ad Rate (৳):</label>
+  <input type="number" id="adRateInput">
+  <label>Minimum Withdraw (৳):</label>
+  <input type="number" id="minWithdrawInput">
+  <label>Zone ID:</label>
+  <input type="text" id="zoneIdInput">
+  <button onclick="updateSettings()">Save Changes</button>
+</div>
+
+  </div>  <script>
+    let balance = parseFloat(localStorage.getItem('balance') || '0');
+    let adRate = parseFloat(localStorage.getItem('adRate') || '0.10');
+    let minWithdraw = parseFloat(localStorage.getItem('minWithdraw') || '50');
+    let zoneId = localStorage.getItem('zoneId') || 'Not Set';
+
+    function updateUI() {
+      document.getElementById('balance').innerText = balance.toFixed(2);
+      document.getElementById('rateDisplay').innerText = adRate.toFixed(2);
+      document.getElementById('minWithdraw').innerText = minWithdraw;
+    }
+
+    function watchAd() {
+      balance += adRate;
+      localStorage.setItem('balance', balance);
+      updateUI();
+      alert('Ad watched! +' + adRate.toFixed(2) + ' TK');
+    }
+
+    function requestWithdraw() {
+      if (balance >= minWithdraw) {
+        alert('Withdraw request sent.');
+        balance = 0;
+        localStorage.setItem('balance', balance);
+        updateUI();
+      } else {
+        alert('Minimum withdraw amount is ৳' + minWithdraw);
+      }
+    }
+
+    function checkAdmin() {
+      const inputId = document.getElementById('adminIdInput').value;
+      if (inputId === '8024357139') {
+        document.getElementById('adminPanel').style.display = 'block';
+        document.getElementById('adminLogin').style.display = 'none';
+        document.getElementById('adRateInput').value = adRate;
+        document.getElementById('minWithdrawInput').value = minWithdraw;
+        document.getElementById('zoneIdInput').value = zoneId;
+      } else {
+        alert('Wrong admin ID');
+      }
+    }
+
+    function updateSettings() {
+      adRate = parseFloat(document.getElementById('adRateInput').value);
+      minWithdraw = parseFloat(document.getElementById('minWithdrawInput').value);
+      zoneId = document.getElementById('zoneIdInput').value;
+
+      localStorage.setItem('adRate', adRate);
+      localStorage.setItem('minWithdraw', minWithdraw);
+      localStorage.setItem('zoneId', zoneId);
+
+      updateUI();
+      alert('Settings updated!');
+    }
+
+    updateUI();
+  </script></body></html>
